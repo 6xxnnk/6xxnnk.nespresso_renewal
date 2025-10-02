@@ -1,0 +1,865 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+@import url('reset.css');
+
+
+
+
+
+:root{
+
+  --bg: #000000;
+  --surface: #101012;
+  --surface-2: #151518;
+  --card: #111114;
+  --text: #F5F6F7;
+  --muted: #B6B8BD;
+  --line: #22232A;
+  --accent: #B58F5A;           /* 골드 포인트 */
+  --accent-2: #3AAE7A;         /* 버튼 보조 */
+  --danger: #E35D5D;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --max: 1200px;
+  --gx: 28px;
+  --hero-left: 120px;   /* 좌측 여백 */
+  --hero-top: 46%;      /* 세로 기준선 */
+  --hero-shift: -42%;   /* translateY 보정값 */
+  --font-ui: "Manrope", "Noto Sans KR",
+          -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Helvetica, Arial, sans-serif;
+  --font-hand: "Just Me Again Down Here", "Noto Sans KR", cursive;
+}
+
+/* 스크롤바 전체 영역 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* 트랙(배경) */
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+/* 막대(thumb) */
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+
+/* hover 상태 */
+::-webkit-scrollbar-thumb:hover {
+  /* background: linear-gradient(180deg, #ffffff, #000000); */
+}
+
+html,body{
+              
+  padding: 0;
+  overflow-x:hidden;   
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-width: 375px;
+  max-width: 1920px;
+  margin: 0 auto;
+
+}
+
+.header .text h1,
+.header .text strong,
+.header .text p,
+.nav .nav__link{
+  font-family: var(--font-ui);
+  
+}
+
+.header{
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;             /* swiper 가운데 정렬용 */
+  align-items: center;
+  justify-content: center;
+  margin: 0;                 /* header 자체는 margin 없음 */
+  background: #0b0b0b;       /* 바탕색 */
+}
+
+.header .swiper{ 
+  width: calc(100vw - 80px);   /* 좌우 20px */
+  height: calc(100vh - 40px);  /* 상하 20px */
+  border-radius: 20px;         /* 둥근 모서리 */
+  overflow: hidden;
+  position: relative;
+}
+
+  .header .swiper-slide{ 
+    position:relative;
+    width:100%; 
+    height:100%; 
+  }
+
+  .header .swiper-slide > img{
+ width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: brightness(.98) contrast(1.06);
+  }
+  
+.header .swiper-wrapper,
+.header .swiper-slide{
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.header .swiper-slide video {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  z-index:0;
+}
+
+  /* 좌→우 가독성 그라데이션 */
+  .header .swiper-slide::after{
+    content:""; 
+    position:absolute; 
+    inset:0; 
+    z-index:1;
+ ;
+    pointer-events:none;
+  }
+
+  /* 컨텐츠(로고/메뉴/텍스트/버튼)는 항상 위 */
+  .header .container, .header .text, .background__button{ 
+    position:relative; 
+    z-index:2; 
+    color:#fff; }
+
+  .header .overlay {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  z-index: 10; /* 이미지 위로 */
+}
+  .header .logo {
+    display:flex; 
+    align-items:center;
+    padding: 20px 0 0 0;
+  }
+
+  .header .logo img{ 
+    height:40px; }
+
+  .header .nav{ 
+    display:flex; 
+    align-items:center;
+    gap:50px;  /* 메뉴 사이 간격 */
+    font-size:15px;
+    font-weight:700;  /* 메뉴 굵기 */
+    flex-wrap:wrap;   /* 메뉴가 많아지면 줄바꿈 */
+    justify-content:center;  /* 메뉴가 줄바꿈되면 가운데 정렬 */
+    text-transform: uppercase;
+    font-family: var(--font-ui); 
+
+   }
+
+  .header .nav__link{ 
+    color:#111; 
+    transition: color .3s;
+   }
+
+  .header .nav__link:hover {
+  color: #ffffff;    /* 골드 톤 포인트 */
+}
+
+  /* 텍스트 위치(시안값) */
+  .header .text{
+    position:absolute; 
+    left: clamp(80px, 7vw, 140px); 
+    top:50%;
+    transform: translateY(-50%);
+    max-width:700px;
+    white-space: nowrap;
+  
+  }
+
+  .header .text h1{ 
+    
+    font-size:20px; 
+    font-weight:300; 
+    font-style:italic;
+ }
+  
+  .header .text strong{ 
+    
+    display:block; 
+    margin:0 0 14px; 
+    font-size:56px; 
+    font-weight:700; 
+    line-height:1.18; }
+
+  .header .text p{ 
+    margin:20px 0 0;
+    font-size:16px; 
+    opacity:.95; }
+
+/*   .background__button{
+    position:absolute; 
+    width:260px;
+    left: clamp(80px, 7vw, 140px); 
+    top: calc(50% + 120px);
+    padding:12px 24px; 
+    background:#111; 
+    font-weight:400;
+  }
+
+  .background__button:hover{
+    background:rgb(238, 255, 7);
+    color:#000000;
+  } */
+
+
+
+.background__button {
+  position: absolute;                 /* 기존 레이아웃 유지 */
+  left: clamp(80px, 7vw, 140px);
+  top: calc(50% + 120px);
+  display: inline-block;              /* 크기 지정 가능 */
+  font-size: 13px;
+  line-height: 1.2;
+  width: 260px;
+  padding: 5px 30px;
+
+  border: none;
+  border-radius: 0px;
+  cursor: pointer;
+  text-align: center;
+  color: #ffffff;
+  font-weight: 300;
+  font-family: var(--font-ui);
+
+  /* 기본 배경(아래에서 오버레이가 슬라이드됨) */
+  background: transparent;
+  border: 1px solid #ffffff;
+  border-radius: 20px;
+  isolation: isolate; 
+
+  overflow: hidden;                   /* 오버레이가 밖으로 안 튀게 */
+  transition: transform .2s ease; 
+}
+
+.background__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;                           /* 버튼 영역 꽉 채움 */
+  background: linear-gradient(90deg, #556b2f, #a8d08d);
+  transform: translateX(-100%);       /* 초기: 왼쪽 밖에서 대기 */
+  transition: transform .7s ease;     /* hover 시 슬라이드 속도 */
+  pointer-events: none;               /* 클릭 방해 X */
+  z-index: -1;
+  
+}
+
+.background__button:hover::before {
+ transform: translateX(0);
+}
+.background__button:hover{
+  transform: translateY(-1px);
+}
+
+
+@keyframes pulsate {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+
+  /* 0) Swiper 기본색/기존 규칙을 비활성화 (색 덮어쓰기 차단) */
+.header .swiper .swiper-pagination-bullet,
+.header .swiper .swiper-pagination-bullet-active{
+  background-color: transparent !important;  /* 배경색 제거 */
+  background-image: none !important;         /* 안전하게 초기화 */
+  opacity: 1;                                 /* 가독성 */
+}
+
+.header .swiper .swiper-pagination-bullet{
+  width: 14px;
+  height: 14px;
+  margin: 0 6px !important;
+  background-color: rgba(255,255,255,.35) !important;
+  border-radius: 50%;
+}
+
+.header .swiper .swiper-pagination-bullet-active{
+  width: 25px;             /* 아이콘 크기 맞게 조절 */
+  height: 25px;
+  background-color: transparent !important;
+  /* ▲ css/index.css 기준 상대경로 — img 폴더면 반드시 ../img/ 로! */
+  background-image: url('../img/Frame91.png') !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; /* 아이콘 비율 유지 */
+  border-radius: 0;         /* 아이콘이 사각이면 0, 원형이면 50% */
+  box-shadow: none;
+}
+
+  /* 반응형 */ 
+  
+  @media (max-width: 375px){
+    .header .swiper-slide > img{ object-position:65% center; }
+    .header .text{ 
+      left:6%; 
+      right:6%; 
+      transform:translateY(-48%);
+      
+      }
+    .header .text h1{ font-size:12px; }
+    .header .text strong{  font-size: 20px;
+    line-height: 1.2;       /* 줄 간격 */
+    white-space: normal;    /* 줄바꿈 허용 */
+    word-break: keep-all;   /* 단어 단위로 줄바꿈 (한글 가독성) */
+    overflow-wrap: break-word; /* 영어도 줄바꿈 허용 */
+    display: block;         /* 줄바꿈 적용 확실히 */ }
+
+    .header .text p{ font-size:13.5px; }
+    .background__button{ position:static; margin-left:6%; margin-top:4px; }
+  }
+
+  @media (max-width:834px){
+    .header .text{ left:6%; max-width:620px; }
+    .header .text h1{ font-size:20px; }
+    .header .text strong{ font-size:42px; }
+    .background__button{ left:6%; top: calc(50% + 100px); }
+  }
+ 
+
+  /* ------------------------------------------------------------------------------- */
+
+.section1{ 
+  padding-block: clamp(56px, 7vw, 92px);
+  margin: 40px;
+}
+
+.section1 .title{
+  font-family: var(--font-hand);
+  font-weight: 300;                /* 이 폰트는 단일 굵기 → 가짜 볼드 방지 */
+  letter-spacing: .02em;           /* 손글씨 가독성 보정 */
+  line-height: 1.1;
+  font-size: clamp(28px, 6vw, 50px);  /* 화면 크기에 맞춰 유연하게 */
+  margin-bottom: 18px;
+  text-align: center;
+
+}
+.section1 .box{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--gx);
+  transition: transform 0.3s;
+  
+  cursor: pointer;
+}
+
+
+.section1 .box__item{
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: transform .2s ease;
+
+}
+
+.section1 .box__item .effect-img {
+  font-size: 0;}
+
+.section1 .box__item .effect-img img {
+  width: 100%;
+  height: auto;         /* 원본 비율 유지 */
+  object-fit: contain;  /* 잘리지 않게 */
+  aspect-ratio: auto;   /* 강제 비율 제거 */
+}
+
+.section1 .box__item .effect-text {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  top: calc(100% - 60px);
+  left: 0;
+  text-align: center;
+  background: linear-gradient(90deg, #6f6c6bb4, #ffffff91);
+  transition: .5s;
+}
+
+.section1 .box__item:hover .effect-text {
+  top: 0;
+
+}
+
+.section1 .box__item .effect-text h3 {
+  height: 45px;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+  font-size: 20px;
+  font-weight: 400;
+  margin: -15px 0 0 0;
+  transition: .5s;
+}
+
+.section1 .box__item:hover .effect-text h3 {
+  margin: 0;
+}
+
+.section1 .box__item .effect-text p {
+  color: #ffffff;
+  font-size: 13px;
+  margin: 0 0 20px 0;
+}
+
+.section1 .box__item .btn {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.5; 
+  text-align: center;
+  cursor: pointer;
+  height: 35px;
+  padding: 7px 15px;
+  color: #ffffff;
+  background:transparent;
+  border: 1px solid #ffffff;
+  border-radius: 20px;
+  
+}
+
+.section1 .box__item:hover {
+  transform: translateY(-8px);
+}
+
+.section1 .box__item img{
+  width: 100%; 
+  aspect-ratio: 4/3; 
+  object-fit: cover; 
+  display: block;
+  transition: transform 0.5s;
+}
+
+.section1 .box__item .btn:hover {
+  background: #ffffff;
+  color: #000000;
+  transform: translateY(-2px);
+}
+
+/* .section1 .box__item h2{ 
+  margin: 14px 16px 4px; 
+  font-size: 18px; }
+
+.section1 .box__item p{ 
+  margin: 0 16px 12px; 
+  color: var(--muted); 
+  font-size: 14px; }
+   */
+
+/* ==================================
+   SECTION 4 : 오리지널 머신 최대 67% 페이백
+   ================================== */
+.section4{ 
+  padding-block: clamp(56px, 7vw, 96px); 
+  margin: 0 40px;
+  position: relative;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+}
+.section4 .title_text{
+  font-family: var(--font-hand);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  
+}
+
+.section4 .title_text strong{
+  font-family: var(--font-hand);
+  font-weight: 300;                /* 이 폰트는 단일 굵기 → 가짜 볼드 방지 */
+  letter-spacing: .02em;           /* 손글씨 가독성 보정 */
+  line-height: 1.1;
+  font-size: clamp(28px, 6vw, 50px);  /* 화면 크기에 맞춰 유연하게 */
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.section4 .title_text p{
+  font-size: clamp(16px, 3vw, 20px);
+  margin-top: 8px;
+  color: var(--muted);
+}
+.section4 .content {
+  position: relative; 
+}
+.section4 .content .item{          /* 작업 폭 */
+  margin: 0 auto;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+ }
+
+.section4 .content .item video{
+  margin: 60px 0;
+  inset:0;
+  width: 900px;;
+  height:500px;
+  object-fit:cover;
+  object-position:center;
+  z-index:-1;
+  filter: brightness(.75);
+}
+
+
+.section4 .title{
+  margin: 60px auto;
+  position: relative;
+  display: flex;
+
+  flex-direction: column;
+
+  z-index: 2;
+  text-align: ;
+  margin: 0 auto 28px;
+  max-width: 720px;
+  color:#ffffff; 
+  
+  background: rgba(0, 0, 0, 0.361); 
+  backdrop-filter: blur(2px);  
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.section4 .title p{
+  margin: 12px 0 6px; 
+  color: var(--muted); 
+  font-weight: 700; 
+  letter-spacing: .12em; 
+  text-transform: uppercase;
+}
+.
+.section4 .title strong{ 
+  display:block; 
+  font-size: clamp(24px, 2.4vw, 32px);
+  color: #FFF; 
+  margin-bottom: 10px; }
+
+.section4 .title h1{ 
+  font-size: clamp(18px, 1.6vw, 20px);
+  font-weight:700; 
+  color:#ffffff; 
+  opacity:.9;
+  margin: 0 0 14px;}
+  
+  
+.section4 .title .button{
+  display:inline-block;
+  padding:10px 18px;
+  font-weight:500; 
+  color:#fff; 
+  border: 1px solid #fff; 
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  cursor:pointer; }
+
+.section4 .box{
+  position: relative;
+  z-index: 2;
+
+  /* 오른쪽 정렬 */
+  display: grid;
+  justify-content: center;
+  gap: 16px;
+}
+
+.section4 .box__item{
+  position: relative;
+  width: min(780px, 90vw);
+  padding: 18px 92px 18px 132px;    /* 좌측 썸네일 공간 + 우측 버튼 공간 */
+  border-radius: 999px;
+  background: linear-gradient(90deg, #616E35, #E1FF80);
+  box-shadow: 0 24px 48px rgba(0,0,0,.18);
+  color:#152015;
+}
+
+.section4 .box__item >img{ 
+  position:absolute; 
+  left: 22px; 
+  top:50%; 
+  transform:translateY(-50%);
+  width: 86px; 
+  height: 86px; 
+  object-fit: cover; 
+  object-position:center;
+  border-radius: 50%;
+  }
+
+
+
+
+.section4 .box__item h3{  margin: 0 0 4px; font-size: 18px; font-weight: 800;}
+.section4 .box__item p{  margin: 0; font-size: 14px; line-height: 1.4; opacity:.92; }
+.section4 .box__item .button{
+  position:absolute; right: 20px; top:50%; transform:translateY(-50%);
+  width: 68px; height: 68px;
+  display:grid; place-items:center;
+  border:0; border-radius:50%;
+  background:#fff; cursor:pointer;
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+}
+.section4 .box__item .button img{
+  width: 28px; height: 28px; object-fit: contain;
+}
+
+/* hover: 살짝 떠오르고 배경 강조 */
+.section4 .box__item:hover{ transform: translateY(-6px); }
+.section4 .box__item:hover{  background: linear-gradient(90deg, #616E35, #E1FF80); }
+.section4 .box__item .button:hover img{ transform: scale(1.3);}
+
+
+
+/* ==================================
+   SECTION 2 : NESPRESSO ORIGINAL
+   ================================== */
+.section2 .content{
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line);
+  min-height: clamp(220px, 32vw, 300px);
+}
+.section2 .content > img{
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.75);
+}
+.section2 .content h1, .section2 .content p{
+  position: relative; z-index: 1; margin: 0; text-align: center;
+}
+.section2 .content::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.55) 100%);
+}
+.section2 .content h1{
+  padding-top: clamp(28px, 5vw, 54px);
+  font-size: clamp(18px, 2.8vw, 26px);
+  font-weight: 800;
+}
+.section2 .content p{
+  padding-bottom: clamp(22px, 3.5vw, 36px);
+  color: #E9EBEF; font-weight: 600; margin-top: 8px;
+}
+
+
+
+/* ==================================
+   SECTION 3 : 3step
+   ================================== */
+.section3{ padding-block: clamp(52px, 7vw, 92px); }
+.section3 .title{
+  font-family: var(--font-hand);
+  font-weight: 300;                /* 이 폰트는 단일 굵기 → 가짜 볼드 방지 */
+  letter-spacing: .02em;           /* 손글씨 가독성 보정 */
+  line-height: 1.1;
+  font-size: clamp(28px, 6vw, 50px);  /* 화면 크기에 맞춰 유연하게 */
+  margin-bottom: 18px;
+  text-align: center;
+  text-transform: uppercase; 
+  margin-bottom: 26px;
+}
+.section3 .box{
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 50px; 
+  margin-bottom: 18px;
+}
+.section3 .box__item{
+  background: var(--surface-2); 
+  border-radius: 100%;
+  padding: 28px; 
+  text-align: center;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+  
+}
+
+.section3 .box__item img{ width: 60px; margin-inline: auto  ; margin-bottom: 12px; filter: invert(1) opacity(.92); }
+.section3 .box__item h3{ margin: 6px 0 0; font-size: 18px; }
+.section3 .box__item p{ margin: 6px 0 0; color: var(--muted); }
+
+.section3 .text{
+
+  text-align:center; color: var(--muted); margin: 8px 0 18px;
+}
+.section3 .button{ display:block; margin: 0 auto; }
+
+
+
+/* ======= 반응형 ======= */
+
+/* 834px (iPad) */
+@media (max-width: 834px){
+  .section4 .content{ padding: 48px 16px 72px; }
+  .section4 .box__item{
+    width: min(760px, 94vw);
+    padding: 16px 86px 16px 120px;
+  }
+  .section4 .box__item > img{ width:72px; height:72px; left:18px; }
+  .section4 .box__item .button{ width:60px; height:60px; right:16px; }
+}
+
+/* 375px (Mobile) */
+@media (max-width: 375px){
+  .section4 .content{ padding: 28px 14px 48px; }
+  .section4 .title{ margin-bottom: 12px; }
+  .section4 .title strong{ font-size: 22px; }
+  .section4 .title h1{ font-size: 14px; }
+
+  .section4 .box{
+    justify-content: center;     /* 모바일은 가운데 정렬 */
+    gap: 12px;
+  }
+  .section4 .box__item{
+    width: 100%;
+    padding: 14px 70px 14px 82px;
+    border-radius: 24px;         /* 알약 느낌 유지 */
+  }
+  .section4 .box__item > img{ width:56px; height:56px; left:12px; }
+  .section4 .box__item h3{ font-size:16px; }
+  .section4 .box__item p{ font-size:13px; }
+  .section4 .box__item .button{ width:50px; height:50px; right:12px; }
+}
+
+/* ==================================
+   SECTION 5 : NESPRESSO X BLUE BOTTLE
+   ================================== */
+.section5{ padding-block: clamp(56px, 7vw, 96px); }
+.section5 .title{
+  text-align:center; margin-bottom: 24px;
+}
+.section5 .title strong{
+  display:block; color: var(--muted); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 8px;
+}
+.section5 .title img{
+  width: clamp(120px, 18vw, 160px); margin: 0 auto 10px; filter: brightness(1.2);
+}
+.section5 .title h1{
+  font-size: clamp(20px, 3vw, 28px); line-height: 1.35; margin: 0 auto; max-width: 840px;
+}
+
+/* 두 개의 프로모 카드 */
+.section5 .item1, .section5 .item2{
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: clamp(16px, 2.5vw, 26px); margin-top: 18px;
+}
+.section5 .item1 img, .section5 .item2 img{
+  border-radius: var(--radius-sm);
+}
+.section5 .item1 h2, .section5 .item2 h2{
+  margin: 2px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .08em;
+}
+.section5 .item1 h3, .section5 .item2 h3{ margin: 4px 0 4px; font-size: 20px; }
+.section5 .item1 p, .section5 .item2 p{ margin: 0 0 8px; color: var(--muted); }
+.section5 .item1 .button, .section5 .item2 .button{ width: fit-content; }
+
+/* Desktop 2열 */
+@media (min-width: 900px){
+  .section5 .item1, .section5 .item2{
+    grid-template-columns: 420px 1fr; align-items: center;
+  }
+}
+
+/* ==================================
+   SECTION 6 : Coffee Letter
+   ================================== */
+.section6{ padding-block: clamp(56px, 7vw, 96px); }
+.section6 .title{
+  display:flex; align-items:center; justify-content:center; gap: 10px; margin-bottom: 18px;
+  color: var(--muted); letter-spacing: .18em; text-transform: uppercase; font-weight: 800;
+}
+.section6 .title img{ width: 22px; filter: invert(1) opacity(.85); }
+
+.section6 .box{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gx);
+  align-items: stretch;
+}
+.section6 .box .item1, .section6 .box .item2, .section6 .box .item3{
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 14px 16px;
+  display: grid; gap: 8px;
+}
+.section6 .box img{ border-radius: var(--radius-sm); aspect-ratio: 4/3; object-fit: cover; }
+.section6 h3{ margin: 4px 0 0; font-size: 18px; }
+.section6 p{ margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.section6 .button{ grid-column: 1 / -1; justify-self: center; margin-top: 6px; }
+
+/* ==================================
+   FOOTER (placeholder)
+   ================================== */
+.footer{ height: 80px; }
+
+/* ==================================
+   RESPONSIVE
+   ================================== */
+
+@media (max-width:834px){
+  .logo img{ height:32px }
+  .nav{ gap:22px; font-size:15px; flex-wrap:wrap; justify-content:center }
+  .background{ height:600px; }
+  .background .text{ left:6%; max-width:600px }
+  .background .text strong{ font-size:40px }
+  .background::before{ left:24px }
+  .background .img::before{ right:24px }
+}
+
+/* =========================
+   반응형 375px (Mobile)
+   ========================= */
+@media (max-width:375px){
+  .header .container{ row-gap:10px; padding:14px; }
+  .nav{ gap:12px; font-size:14px; flex-wrap:wrap; justify-content:center }
+  .background{ height:480px; }
+  .background .img img{ object-position:65% center }
+  .background .text{ left:6%; right:6%; max-width:unset }
+  .background .text h1{ font-size:16px }
+  .background .text strong{ font-size:28px }
+  .background .text p{ font-size:14px }
+  .background__button{ position:static; margin-top:16px; display:inline-block }
+  .background::before,
+  .background .img::before{ width:36px; height:36px; font-size:22px }
+  .background::before{ left:12px }
+  .background .img::before{ right:12px }
+}
